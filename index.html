@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arena Survivor</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="game-wrapper">
+    <!-- Top HUD bar: visible during gameplay -->
+    <header class="hud" id="hud" aria-label="Game status">
+      <div class="hud-bars">
+        <!-- Health bar -->
+        <div class="bar-group">
+          <div class="bar-label">
+            <span>HP</span>
+            <span id="hp-text">100 / 100</span>
+          </div>
+          <div class="bar-track" role="progressbar" aria-label="Health">
+            <div class="bar-fill hp-fill" id="hp-bar"></div>
+          </div>
+        </div>
+
+        <!-- XP bar -->
+        <div class="bar-group">
+          <div class="bar-label">
+            <span>XP</span>
+            <span id="xp-text">0 / 5</span>
+          </div>
+          <div class="bar-track" role="progressbar" aria-label="Experience">
+            <div class="bar-fill xp-fill" id="xp-bar"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-stats">
+        <div class="stat-box">
+          <span class="stat-label">Level</span>
+          <span class="stat-value" id="level-text">1</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Score</span>
+          <span class="stat-value" id="score-text">0</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Time</span>
+          <span class="stat-value" id="time-text">00:00</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Fixed-size arena stage with overlay screens -->
+    <section class="arena-container">
+      <canvas id="game-canvas" width="900" height="580"></canvas>
+
+      <!-- Start Screen -->
+      <div class="overlay" id="start-screen">
+        <div class="card">
+          <p class="eyebrow">Top-Down Survival</p>
+          <h1>Arena Survivor</h1>
+          <p class="subtitle">
+            Dodge incoming waves, collect XP gems, and stack upgrades to survive as long as you can.
+          </p>
+
+          <div class="high-score-badge">
+            High Score: <strong id="start-high-score">0</strong>
+          </div>
+
+          <ul class="controls-list">
+            <li><strong>Move:</strong> W A S D or Arrow Keys</li>
+            <li><strong>Attack:</strong> Automatic toward the nearest enemy</li>
+            <li><strong>Level Up:</strong> Collect gems and pick 1 of 3 upgrades</li>
+          </ul>
+
+          <button type="button" class="btn-primary" id="start-button">Start Game</button>
+        </div>
+      </div>
+
+      <!-- Level-Up Upgrade Screen (pauses gameplay) -->
+      <div class="overlay hidden" id="levelup-screen">
+        <div class="card card-wide">
+          <p class="eyebrow">Level Up!</p>
+          <h2>Choose an Upgrade</h2>
+          <p class="subtitle">Select one bonus to continue surviving.</p>
+          <div class="upgrade-grid" id="upgrade-choices"></div>
+        </div>
+      </div>
+
+      <!-- Game Over Screen -->
+      <div class="overlay hidden" id="gameover-screen">
+        <div class="card">
+          <p class="eyebrow danger">Defeated</p>
+          <h2>Game Over</h2>
+          <p class="new-record hidden" id="new-record-badge">New High Score!</p>
+
+          <div class="summary-grid">
+            <div class="summary-item">
+              <span class="stat-label">Final Score</span>
+              <span class="summary-value" id="final-score">0</span>
+            </div>
+            <div class="summary-item">
+              <span class="stat-label">Time Survived</span>
+              <span class="summary-value" id="final-time">00:00</span>
+            </div>
+            <div class="summary-item">
+              <span class="stat-label">High Score</span>
+              <span class="summary-value" id="gameover-high-score">0</span>
+            </div>
+          </div>
+
+          <button type="button" class="btn-primary" id="restart-button">Restart</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
