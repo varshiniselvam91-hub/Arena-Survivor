@@ -3,7 +3,7 @@
 A fast-paced 2D top-down arena survival game built with plain HTML, CSS, and JavaScript. No installation, build step, or external libraries are required.
 
 ## How to Open and Play
-
+<!-- step 1 -->
 1. Open the folder containing `index.html`, `style.css`, and `game.js`.
 2. Double-click **`index.html`** to open it directly in **Google Chrome** (or any modern browser).
 3. Click **Start Game** to enter the arena.
